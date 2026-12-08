@@ -80,8 +80,9 @@
       <div class="music">
         <strong>Our song 🎶</strong>
         <p>“Sebeyazi Ekhaya” — uMlabalaba</p>
-        <a href="https://open.spotify.com/search/Sebeyazi%20Ekhaya%20Umlabalaba" target="_blank" rel="noopener">Listen on Spotify</a>
-        <p class="hint">When the song opens, move the playhead to 2:00. Spotify controls playback, so it may ask you to sign in or press play.</p>
+        <div id="player" style="width:100%;min-height:220px;display:flex;justify-content:center;align-items:center"><span class="small">Our song will appear here when the letter opens.</span></div>
+        <p id="playStatus" class="hint">The song is set to begin at 2:00 when you open the letter.</p>
+        <p class="hint">If your browser blocks playback, tap Play on the video. YouTube controls are available.</p>
       </div>
 
       <div class="final" id="final">
@@ -97,11 +98,48 @@
 </div>
 <script>
   const letter=document.getElementById('letter');
+  let player;
+  let playerReady = false;
+  let opened = false;
+
+  function onYouTubeIframeAPIReady() {
+    player = new YT.Player('player', {
+      height: '220', width: '300', videoId: 'jqJXRgKKJwg',
+      playerVars: { playsinline: 1, controls: 1, rel: 0, start: 120 },
+      events: {
+        onReady: function() { playerReady = true; if (opened) startSong(); },
+        onAutoplayBlocked: function() { document.getElementById('playStatus').textContent = 'Tap Play on the video to start our song at 2:00.'; },
+        onError: function() {
+          document.getElementById('playStatus').textContent = 'The video could not be embedded. Open the song on YouTube instead.';
+          const link=document.createElement('a');
+          link.href='https://www.youtube.com/watch?v=jqJXRgKKJwg&t=120s';
+          link.target='_blank'; link.rel='noopener'; link.textContent='Open our song on YouTube at 2:00';
+          link.style.cssText='display:inline-block;margin-top:8px;color:#9e3f60;font:13px Arial,sans-serif';
+          document.querySelector('.music').appendChild(link);
+        }
+      }
+    });
+  }
+  const ytTag=document.createElement('script');
+  ytTag.src='https://www.youtube.com/iframe_api';
+  document.head.appendChild(ytTag);
+
+  function startSong() {
+    if (playerReady && player) {
+      player.loadVideoById({videoId:'jqJXRgKKJwg', startSeconds:120});
+      document.getElementById('playStatus').textContent='Playing our song from 2:00. ❤️';
+    } else {
+      document.getElementById('playStatus').textContent='If the song does not start automatically, tap Play when the video appears.';
+    }
+  }
   function openIt(){
+    if (opened) return;
+    opened = true;
     document.getElementById('flap').style.transform='rotateX(180deg)';
     document.getElementById('welcome').style.display='none';
     letter.classList.add('open');
     hearts();
+    startSong();
   }
   document.getElementById('openLetter').addEventListener('click',openIt);
   document.getElementById('openText').addEventListener('click',openIt);
