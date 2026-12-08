@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8dce5">
+<title>A little letter for you ❤️</title>
+<style>
+  :root{--pink:#f8dce5;--rose:#e98da8;--deep:#9e3f60;--cream:#fffaf8;--ink:#633848}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:Georgia,'Times New Roman',serif;color:var(--ink);
+    background:radial-gradient(circle at 15% 15%,#fff8fa 0 8%,transparent 28%),
+    radial-gradient(circle at 85% 80%,#f5c4d3 0 5%,transparent 28%),linear-gradient(145deg,#fff4f6,#f7d7e1 55%,#fcebef);
+    overflow-x:hidden}
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 16px;position:relative}
+  .card{width:min(100%,520px);background:rgba(255,250,248,.88);border:1px solid rgba(255,255,255,.9);
+    border-radius:28px;padding:34px 25px;text-align:center;box-shadow:0 18px 55px rgba(142,66,91,.15);position:relative;z-index:2}
+  .eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#bd7189}
+  h1{font-size:clamp(30px,8vw,43px);font-weight:normal;line-height:1.12;margin:13px 0;color:#9e3f60}
+  .intro{font-size:17px;line-height:1.6;margin:0 auto 24px;max-width:340px}
+  .small{font:13px Arial,sans-serif;color:#9b7180}
+  button{border:0;border-radius:999px;background:var(--deep);color:white;padding:14px 23px;font:600 14px Arial,sans-serif;
+    letter-spacing:.3px;cursor:pointer;box-shadow:0 8px 20px rgba(158,63,96,.2);transition:transform .2s}
+  button:active{transform:scale(.97)}
+  .envelope-button{background:transparent;box-shadow:none;padding:0;margin:12px auto 20px;display:block}
+  .envelope{width:190px;height:128px;position:relative;margin:0 auto;filter:drop-shadow(0 10px 10px rgba(142,66,91,.14));}
+  .env-back{position:absolute;inset:0;background:#efb2c4;border-radius:9px}
+  .env-front{position:absolute;inset:0;background:linear-gradient(145deg,#f7cbd7,#e99ab1);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:9px}
+  .env-flap{position:absolute;inset:0;background:#f3bfd0;clip-path:polygon(0 0,100% 0,50% 63%);transform-origin:top;transition:transform .8s;z-index:3}
+  .seal{position:absolute;z-index:4;left:50%;top:54%;transform:translate(-50%,-50%);font-size:26px}
+  .letter{display:none;text-align:left;background:#fffdfb;border-radius:18px;padding:27px 22px;margin:18px 0 0;border:1px solid #f4dce4;
+    box-shadow:inset 0 0 25px rgba(240,205,216,.16)}
+  .letter.open{display:block;animation:rise .8s ease both}
+  .letter h2{text-align:center;font-size:25px;font-weight:normal;color:#a44e6b;margin:0 0 20px}
+  .letter p{font-size:16px;line-height:1.8;margin:0 0 14px}
+  .signature{text-align:center!important;color:#a44e6b;font-style:italic;margin-top:22px!important}
+  .music{margin:22px 0 0;padding:17px;border-radius:17px;background:#fff0f4;border:1px solid #f3d4df}
+  .music strong{display:block;font-size:16px;margin-bottom:6px;color:#99435f}
+  .music p{font:13px/1.5 Arial,sans-serif;margin:0 0 12px;color:#8b6572}
+  .music a{display:inline-block;text-decoration:none;border-radius:999px;background:#1f1f1f;color:white;padding:11px 17px;font:600 13px Arial,sans-serif}
+  .music .hint{font:11px/1.5 Arial,sans-serif;margin:10px 0 0;color:#987783}
+  .final{display:none;margin-top:23px;padding-top:22px;border-top:1px dashed #e8b8c8;text-align:center}
+  .final.show{display:block;animation:rise .9s ease both}
+  .final h2{font-weight:normal;font-size:26px;color:#9e3f60;margin:0 0 8px}
+  .final p{font-size:16px;line-height:1.6}
+  .ps{font-style:italic;color:#a34d6b}
+  .heart{position:fixed;bottom:-30px;z-index:1;pointer-events:none;animation:floatUp linear forwards;opacity:.65}
+  @keyframes floatUp{to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+  @keyframes rise{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+  @media(max-width:390px){.card{padding:28px 18px}.letter{padding:23px 17px}.letter p{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <main class="card">
+    <div class="eyebrow">A little something for you</div>
+    <section id="welcome">
+      <h1>Hey, my love.<br>You've got a letter.</h1>
+      <p class="intro">I have something I've been meaning to tell you…</p>
+      <button class="envelope-button" id="openLetter" aria-label="Open your letter">
+        <div class="envelope">
+          <div class="env-back"></div><div class="env-flap" id="flap"></div>
+          <div class="env-front"></div><div class="seal">♥</div>
+        </div>
+      </button>
+      <button id="openText">Open your letter</button>
+      <p class="small" style="margin-top:16px">Tap the envelope, baby ❤️</p>
+    </section>
+
+    <section class="letter" id="letter">
+      <h2>My answer to you…</h2>
+      <p>Hey, my baby :)</p>
+      <p>I hope this letter finds you well.</p>
+      <p>Remember the other day when you asked me, “Will you be my girlfriend?” I've just had a sudden realisation that I neither agreed nor disagreed to your proposal. And honestly, I don't even know where to begin.</p>
+      <p>You have been such an amazing partner, my love, and you know how much I appreciate you.</p>
+      <p>So, with this letter, I'm officially saying <strong>YES!</strong> This is honestly one of my easiest yeses EVER. 😂❤️</p>
+      <p>I love you wholeheartedly, so please don't let me down. I'm choosing to trust you, and I'm choosing us.</p>
+      <p class="signature">Ngikuthanda kakhulu, Soka lami. ❤️</p>
+
+      <div class="music">
+        <strong>Our song 🎶</strong>
+        <p>“Sebeyazi Ekhaya” — uMlabalaba</p>
+        <a href="https://open.spotify.com/search/Sebeyazi%20Ekhaya%20Umlabalaba" target="_blank" rel="noopener">Listen on Spotify</a>
+        <p class="hint">When the song opens, move the playhead to 2:00. Spotify controls playback, so it may ask you to sign in or press play.</p>
+      </div>
+
+      <div class="final" id="final">
+        <h2>Yours, always. ❤️</h2>
+        <p>Ngikuthanda kakhulu, Soka lami.</p>
+        <p class="ps">P.S. You can officially call me your girlfriend now. 😂❤️</p>
+      </div>
+      <div style="text-align:center;margin-top:20px">
+        <button id="surprise">One last thing…</button>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+  const letter=document.getElementById('letter');
+  function openIt(){
+    document.getElementById('flap').style.transform='rotateX(180deg)';
+    document.getElementById('welcome').style.display='none';
+    letter.classList.add('open');
+    hearts();
+  }
+  document.getElementById('openLetter').addEventListener('click',openIt);
+  document.getElementById('openText').addEventListener('click',openIt);
+  document.getElementById('surprise').addEventListener('click',()=>{
+    document.getElementById('final').classList.add('show');
+    document.getElementById('surprise').style.display='none';
+    hearts();
+    window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+  });
+  function hearts(){
+    const symbols=['♥','♡','💗','💕'];
+    for(let i=0;i<18;i++){
+      setTimeout(()=>{
+        const el=document.createElement('span');
+        el.className='heart';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+        el.style.left=Math.random()*100+'vw';
+        el.style.fontSize=(14+Math.random()*18)+'px';
+        el.style.animationDuration=(5+Math.random()*4)+'s';
+        document.body.appendChild(el);
+        setTimeout(()=>el.remove(),9500);
+      },i*170);
+    }
+  }
+</script>
+</body>
+</html>
